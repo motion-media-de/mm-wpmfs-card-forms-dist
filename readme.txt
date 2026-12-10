@@ -4,7 +4,7 @@ Tags: forms, card, mobile-first, gutenberg, responsive
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,33 @@ Ja, Sie können Fragen basierend auf vorherigen Antworten ein- oder ausblenden.
 6. Submissions-Ansicht
 
 == Changelog ==
+
+= 2.3.0 =
+Formulare sicher ändern, wenn eine Integration sie nutzt (Vertrag 2.1).
+
+* Neu für Integrationen wie WP Immo Connect: Die Action
+  `mm_wpmfs_card_forms_form_saved` meldet jedes Speichern einer Instanz, das
+  ihre Konfiguration wirklich ändert, genau einmal und mit altem und neuem
+  Feldstand. Das gilt für Editor, REST, WP-CLI, `Form_Manager::save_form()`
+  und das Wiederherstellen einer Revision. `mm_wpmfs_card_forms_form_deleted`
+  meldet das endgültige Löschen.
+* Über den Filter `mm_wpmfs_card_forms_field_usage` sagt eine Integration,
+  welche Fragen und Antwortwerte sie nutzt. Der Editor der Instanz zeigt das
+  oben als Hinweis mit Link zur Zuordnung und als Marke an der Frage. Vor dem
+  Löschen einer genutzten Frage, einem Typwechsel, dem Löschen oder Ändern
+  eines genutzten Antwortwerts und dem Entfernen eines genutzten
+  Kontaktfelds fragt er nach. Gesperrt wird nichts. Auch der Papierkorb in der
+  Formularliste fragt nach.
+* Antwortwerte bleiben stabil: Die Listen-Eingabe ist mit „Beschriftung|wert“
+  vorbefüllt, eine Umbenennung behält den Wert. Fiele ein bisheriger Wert weg,
+  steht das vor dem Übernehmen da. Einzel- und Mehrfachauswahl haben ein
+  eigenes Feld „Wert“; Bedingungen ziehen beim Ändern mit.
+* Die Feldliste (`mm_wpmfs_card_forms_get_fields()`) nennt bei Fragen mit
+  Bedingung zusätzlich `depends_on`.
+* Die Konstante `MM_WPMFS_CARD_FORMS_INTEGRATION_VERSION` (`2.1`) sagt
+  Integrationen, was es gibt.
+* Behoben: Antworten löschen oder hinzufügen auf der Leinwand veränderte die
+  gespeicherte Frage direkt statt einer Kopie.
 
 = 2.2.0 =
 Farben aus Astra, Darkmode nativ.
@@ -402,6 +429,9 @@ Einstellungen → Module ein- und ausschalten. Die Add-ons „Webhook & AI“ un
 * Gutenberg Block
 
 == Upgrade Notice ==
+
+= 2.3.0 =
+Für Seiten mit WP Immo Connect: Der Editor zeigt, welche Fragen und Antworten Connect nutzt, und fragt vor riskanten Änderungen nach. Die Listen-Eingabe zeigt die Werte der Antworten jetzt mit an („Beschriftung|wert“).
 
 = 2.2.0 =
 Farben kommen aus Astra bzw. der Theme-Palette und folgen dem Darkmode. „Zurück“ ist nicht mehr akzentfarben. Wer eigenes CSS auf --mmwpmfs-cf-* an :root gesetzt hat, setzt es künftig am Formular (.mm-wpmfs-card-forms__wrapper).
