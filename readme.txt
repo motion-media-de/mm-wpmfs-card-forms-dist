@@ -4,7 +4,7 @@ Tags: forms, card, mobile-first, gutenberg, responsive
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,20 @@ Ja, Sie können Fragen basierend auf vorherigen Antworten ein- oder ausblenden.
 6. Submissions-Ansicht
 
 == Changelog ==
+
+= 2.5.1 =
+Such-Auswahl: zusammengeschrieben und getrennt finden dasselbe.
+
+* Die Such-Auswahl findet jetzt auch zusammengeschriebene Eingaben:
+  „händelstraße 5“ findet die „Georg-Friedrich-Händel-Straße 5“, wie bisher
+  schon „händel 5“ und „händel-straße 5“.
+* Umlaute dürfen auch als ae, oe, ue getippt werden: „haendelstrasse 5“
+  findet dieselbe Adresse.
+* Hausnummern: Bei „händelstraße 5“ stehen die Einträge mit der 5 vor der 15
+  und der 50, die weiter mit angezeigt werden. Ziffern werden beim
+  Zusammenschreiben nie verbunden, „händelstraße 15“ trifft also keinen
+  Bereich „1-5“.
+* Alles, was die Suche bisher gefunden hat, findet sie weiterhin.
 
 = 2.5.0 =
 Link auf die einzelne Einsendung, Vertrag 2.2 für Integrationen.
