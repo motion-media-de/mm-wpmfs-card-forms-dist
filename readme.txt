@@ -4,7 +4,7 @@ Tags: forms, card, mobile-first, gutenberg, responsive
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,21 @@ Ja, Sie können Fragen basierend auf vorherigen Antworten ein- oder ausblenden.
 6. Submissions-Ansicht
 
 == Changelog ==
+
+= 2.4.0 =
+„Antworten an“ für die Bestätigung an den Absender.
+
+* Neu in der Meta-Box „E-Mail-Benachrichtigungen“ jeder Instanz: Das Feld
+  „Antworten an“ macht aus einer E-Mail-Adresse oder einem Platzhalter wie
+  `{email}` den Header `Reply-To` der Bestätigung. Antworten des Absenders
+  landen so etwa beim Service-Postfach statt bei der Absenderadresse der
+  Website.
+* Der Platzhalter wird wie im Text der Bestätigung eingesetzt, nur mit Werten
+  aus geprüften Feldern, nie mit Freitext. Ist das Ergebnis leer oder keine
+  gültige Adresse, geht die Bestätigung ohne `Reply-To` hinaus. Zeilenumbrüche
+  und andere Versuche, Header einzuschleusen, machen die Adresse ungültig.
+* Bestehende Formulare ohne den Wert senden wie bisher. Die Team-Mail antwortet
+  unverändert an die E-Mail-Adresse aus dem Formular.
 
 = 2.3.0 =
 Formulare sicher ändern, wenn eine Integration sie nutzt (Vertrag 2.1).
