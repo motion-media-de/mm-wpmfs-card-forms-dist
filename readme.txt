@@ -4,7 +4,7 @@ Tags: forms, card, mobile-first, gutenberg, responsive
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,22 @@ Ja, Sie können Fragen basierend auf vorherigen Antworten ein- oder ausblenden.
 6. Submissions-Ansicht
 
 == Changelog ==
+
+= 2.5.0 =
+Link auf die einzelne Einsendung, Vertrag 2.2 für Integrationen.
+
+* Die Team-Mail verlinkt jetzt die Einsendung selbst statt der Liste: Die
+  Detailansicht zeigt Antworten, Dateien und Status auf einen Blick. Das gilt
+  auch für eigene Texte mit `{submission_link}` und für den Hinweis auf
+  Dateien.
+* Behoben: Der Link aus der Team-Mail und die Zahl in der Spalte
+  „Einsendungen“ der Formularliste öffneten die Liste aller Einsendungen statt
+  der des Formulars. Links mit `form_id=` filtern jetzt auch, also auch die aus
+  älteren Mails und aus WP Immo Connect.
+* Vertrag 2.2 für Integrationen (`docs/INTEGRATION.md`): `admin_url()` an der
+  Einsendung, `mm_wpmfs_card_forms_get_mail_settings()` sagt je Formular, ob
+  Team-Mail und Bestätigung hinausgehen und wenn nicht, warum. Die Werte von
+  `status()['mail']` gehören jetzt zum Vertrag.
 
 = 2.4.0 =
 „Antworten an“ für die Bestätigung an den Absender.
@@ -444,6 +460,9 @@ Einstellungen → Module ein- und ausschalten. Die Add-ons „Webhook & AI“ un
 * Gutenberg Block
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+Die Team-Mail verlinkt die einzelne Einsendung statt der Liste. Für WP Immo Connect: Vertrag 2.2 sagt je Formular, ob Team-Mail und Bestätigung hinausgehen.
 
 = 2.3.0 =
 Für Seiten mit WP Immo Connect: Der Editor zeigt, welche Fragen und Antworten Connect nutzt, und fragt vor riskanten Änderungen nach. Die Listen-Eingabe zeigt die Werte der Antworten jetzt mit an („Beschriftung|wert“).
