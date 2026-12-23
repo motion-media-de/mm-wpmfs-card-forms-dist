@@ -4,7 +4,7 @@ Tags: forms, card, mobile-first, gutenberg, responsive
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,18 @@ Ja, Sie können Fragen basierend auf vorherigen Antworten ein- oder ausblenden.
 6. Submissions-Ansicht
 
 == Changelog ==
+
+= 2.5.2 =
+Formulartexte bleiben deutsch, auch mit Optimierungs-Plugins.
+
+* Behoben: Mit einem Plugin, das Skripte zusammenfasst (etwa Hummingbird),
+  erschienen die Texte aus dem Formular-Skript englisch, zum Beispiel
+  „Question 1 of 5“ statt „Frage 1 von 5“, dazu Fehlermeldungen und die
+  Trefferanzeige der Such-Auswahl. Solche Plugins nehmen die Übersetzungen
+  von WordPress beim Zusammenfassen nicht mit.
+* Formular, Uploads und Termin bringen ihre Übersetzungen jetzt selbst mit,
+  als Teil, den solche Plugins übernehmen. Ohne Optimierungs-Plugin ändert
+  sich nichts.
 
 = 2.5.1 =
 Such-Auswahl: zusammengeschrieben und getrennt finden dasselbe.
@@ -474,6 +486,9 @@ Einstellungen → Module ein- und ausschalten. Die Add-ons „Webhook & AI“ un
 * Gutenberg Block
 
 == Upgrade Notice ==
+
+= 2.5.2 =
+Für Websites mit Hummingbird oder einem anderen Plugin, das Skripte zusammenfasst: Die Texte im Formular erscheinen wieder deutsch.
 
 = 2.5.0 =
 Die Team-Mail verlinkt die einzelne Einsendung statt der Liste. Für WP Immo Connect: Vertrag 2.2 sagt je Formular, ob Team-Mail und Bestätigung hinausgehen.
