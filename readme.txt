@@ -4,7 +4,7 @@ Tags: forms, card, mobile-first, gutenberg, responsive
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.2
+Stable tag: 2.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,24 @@ Ja, Sie können Fragen basierend auf vorherigen Antworten ein- oder ausblenden.
 6. Submissions-Ansicht
 
 == Changelog ==
+
+= 2.5.3 =
+Sicherheitsupdate: Webhook-Adressen waren ohne Anmeldung lesbar.
+
+* Behoben: Über die REST-Schnittstelle von WordPress ließ sich die
+  Konfiguration veröffentlichter Formulare ohne Anmeldung abrufen, samt
+  Webhook-Adresse und dem Geheimnis darin. Betroffen sind alle Versionen von
+  1.2.0 bis 2.5.2. Einsendungen und E-Mail-Empfänger waren nicht betroffen.
+* **Bitte Webhook-Adressen erneuern:** Wer in einem Formular eine
+  Webhook-Adresse eingetragen hat, sollte sie beim Empfänger (Make, Zapier,
+  n8n …) neu erzeugen und im Formular eintragen. Das Update schließt die Lücke,
+  macht eine schon abgerufene Adresse aber nicht ungültig. Das gilt auch für
+  Adressen aus Version 1.0 bis 1.2: Dort standen sie im Quelltext der Seite.
+* Die vollständige Konfiguration bekommt nur noch, wer das Formular bearbeiten
+  darf. Wer nur Beiträge schreibt, bekommt Fragen und Texte ohne Webhook.
+* Behoben: Autoren sehen im Editor jetzt die Fragen eines verknüpften
+  Formulars. Bisher stand dort nur „Noch keine Formulare“.
+* Formulare, Darstellung und Webhook-Versand ändern sich nicht.
 
 = 2.5.2 =
 Formulartexte bleiben deutsch, auch mit Optimierungs-Plugins.
@@ -486,6 +504,9 @@ Einstellungen → Module ein- und ausschalten. Die Add-ons „Webhook & AI“ un
 * Gutenberg Block
 
 == Upgrade Notice ==
+
+= 2.5.3 =
+Sicherheitsupdate, bitte zeitnah einspielen. Webhook-Adressen in Formularen waren ohne Anmeldung lesbar (1.2.0 bis 2.5.2). Danach die Adressen beim Empfänger (Make, Zapier, n8n …) neu erzeugen und im Formular eintragen.
 
 = 2.5.2 =
 Für Websites mit Hummingbird oder einem anderen Plugin, das Skripte zusammenfasst: Die Texte im Formular erscheinen wieder deutsch.
