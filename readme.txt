@@ -4,7 +4,7 @@ Tags: forms, card, mobile-first, gutenberg, responsive
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.3
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,24 @@ Ja, Sie können Fragen basierend auf vorherigen Antworten ein- oder ausblenden.
 6. Submissions-Ansicht
 
 == Changelog ==
+
+= 2.6.0 =
+Antworten übergeben statt speichern: Formulare für geschützte Bereiche.
+
+* Neu: Ein anderes Plugin auf derselben Website kann die Antworten eines
+  Formulars als „Empfänger“ annehmen. Card Forms zeigt die Karten und prüft
+  die Eingaben, speichert aber keine Antworten. Der Empfänger bestimmt die
+  Meldung und die nächste Seite. Gedacht für Anmeldung, Verträge und
+  Stammdaten.
+* Neu: Solche Formulare kennen den angemeldeten Nutzer und füllen
+  gespeicherte Werte vor. In der Seite selbst steht davon nichts, sie darf
+  also im Cache liegen. Läuft die Sitzung ab oder ist inzwischen ein anderes
+  Konto angemeldet, bleiben die Eingaben stehen, und nichts geht an das
+  falsche Konto.
+* Fehlt das Plugin des Empfängers, nimmt das Formular nichts an, statt die
+  Antworten doch zu speichern.
+* Bestehende Formulare ändern sich nicht.
+* Für Entwickler: Vertrag 2.3 (Empfänger).
 
 = 2.5.3 =
 Sicherheitsupdate: Webhook-Adressen waren ohne Anmeldung lesbar.
@@ -504,6 +522,9 @@ Einstellungen → Module ein- und ausschalten. Die Add-ons „Webhook & AI“ un
 * Gutenberg Block
 
 == Upgrade Notice ==
+
+= 2.6.0 =
+Bestehende Formulare ändern sich nicht. Neu für Entwickler: Ein anderes Plugin kann Antworten annehmen, ohne dass Card Forms sie speichert. Wer von 2.5.2 oder älter kommt: Webhook-Adressen erneuern, siehe 2.5.3.
 
 = 2.5.3 =
 Sicherheitsupdate, bitte zeitnah einspielen. Webhook-Adressen in Formularen waren ohne Anmeldung lesbar (1.2.0 bis 2.5.2). Danach die Adressen beim Empfänger (Make, Zapier, n8n …) neu erzeugen und im Formular eintragen.
